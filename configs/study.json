@@ -1,0 +1,15 @@
+{
+  "rows": 10, "columns": 5,
+  "diameter_m": 126.0, "hub_height_m": 90.0,
+  "spacing_x_D": 7.0, "spacing_y_D": 5.0,
+  "wind_speed_m_s": 8.0, "density_kg_m3": 1.225,
+  "tip_speed_ratio": 7.0, "blades": 3,
+  "profiles": {
+    "benchmark": {"steps": 36, "steps_per_turn": 120, "elements_per_region": 6, "output_stride": 36, "particles": 50000, "wake_update_stride": 3, "box_length_m": 1008, "octree_levels": 6, "fmm_panels": true},
+    "workstation": {"duration_s": 2000, "steps_per_turn": 120, "elements_per_region": 6, "output_stride": 1200, "particles": 10000, "wake_update_stride": 3, "box_length_m": 1008, "octree_levels": 6, "fmm_panels": true},
+    "smoke": {"steps": 4, "steps_per_turn": 72, "elements_per_region": 2, "output_stride": 1, "particles": 10000},
+    "pilot": {"steps": 720, "steps_per_turn": 72, "elements_per_region": 4, "output_stride": 12, "particles": 300000},
+    "study": {"duration_s": 2000, "steps_per_turn": 120, "elements_per_region": 6, "output_stride": 120, "particles": 3000000},
+    "fine": {"duration_s": 2000, "steps_per_turn": 240, "elements_per_region": 10, "output_stride": 240, "particles": 6000000}
+  }
+}

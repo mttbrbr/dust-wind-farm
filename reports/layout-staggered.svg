@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+<rect width="1200" height="600" fill="#f4f7fa"/>
+<text x="40" y="35" font-size="22">Wind farm — vento lungo +x →</text>
+<circle cx="95.38461538461539" cy="451.53846153846155" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="95.38461538461539" y="439.53846153846155" text-anchor="middle" font-size="12">T01</text>
+<circle cx="95.38461538461539" cy="374.6153846153846" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="95.38461538461539" y="362.6153846153846" text-anchor="middle" font-size="12">T02</text>
+<circle cx="95.38461538461539" cy="297.6923076923077" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="95.38461538461539" y="285.6923076923077" text-anchor="middle" font-size="12">T03</text>
+<circle cx="95.38461538461539" cy="220.76923076923077" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="95.38461538461539" y="208.76923076923077" text-anchor="middle" font-size="12">T04</text>
+<circle cx="95.38461538461539" cy="143.84615384615384" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="95.38461538461539" y="131.84615384615384" text-anchor="middle" font-size="12">T05</text>
+<circle cx="203.0769230769231" cy="413.0769230769231" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="203.0769230769231" y="401.0769230769231" text-anchor="middle" font-size="12">T06</text>
+<circle cx="203.0769230769231" cy="336.1538461538462" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="203.0769230769231" y="324.1538461538462" text-anchor="middle" font-size="12">T07</text>
+<circle cx="203.0769230769231" cy="259.2307692307692" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="203.0769230769231" y="247.23076923076923" text-anchor="middle" font-size="12">T08</text>
+<circle cx="203.0769230769231" cy="182.30769230769232" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="203.0769230769231" y="170.30769230769232" text-anchor="middle" font-size="12">T09</text>
+<circle cx="203.0769230769231" cy="105.38461538461539" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="203.0769230769231" y="93.38461538461539" text-anchor="middle" font-size="12">T10</text>
+<circle cx="310.7692307692308" cy="451.53846153846155" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="310.7692307692308" y="439.53846153846155" text-anchor="middle" font-size="12">T11</text>
+<circle cx="310.7692307692308" cy="374.6153846153846" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="310.7692307692308" y="362.6153846153846" text-anchor="middle" font-size="12">T12</text>
+<circle cx="310.7692307692308" cy="297.6923076923077" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="310.7692307692308" y="285.6923076923077" text-anchor="middle" font-size="12">T13</text>
+<circle cx="310.7692307692308" cy="220.76923076923077" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="310.7692307692308" y="208.76923076923077" text-anchor="middle" font-size="12">T14</text>
+<circle cx="310.7692307692308" cy="143.84615384615384" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="310.7692307692308" y="131.84615384615384" text-anchor="middle" font-size="12">T15</text>
+<circle cx="418.46153846153845" cy="413.0769230769231" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="418.46153846153845" y="401.0769230769231" text-anchor="middle" font-size="12">T16</text>
+<circle cx="418.46153846153845" cy="336.1538461538462" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="418.46153846153845" y="324.1538461538462" text-anchor="middle" font-size="12">T17</text>
+<circle cx="418.46153846153845" cy="259.2307692307692" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="418.46153846153845" y="247.23076923076923" text-anchor="middle" font-size="12">T18</text>
+<circle cx="418.46153846153845" cy="182.30769230769232" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="418.46153846153845" y="170.30769230769232" text-anchor="middle" font-size="12">T19</text>
+<circle cx="418.46153846153845" cy="105.38461538461539" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="418.46153846153845" y="93.38461538461539" text-anchor="middle" font-size="12">T20</text>
+<circle cx="526.1538461538462" cy="451.53846153846155" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="526.1538461538462" y="439.53846153846155" text-anchor="middle" font-size="12">T21</text>
+<circle cx="526.1538461538462" cy="374.6153846153846" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="526.1538461538462" y="362.6153846153846" text-anchor="middle" font-size="12">T22</text>
+<circle cx="526.1538461538462" cy="297.6923076923077" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="526.1538461538462" y="285.6923076923077" text-anchor="middle" font-size="12">T23</text>
+<circle cx="526.1538461538462" cy="220.76923076923077" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="526.1538461538462" y="208.76923076923077" text-anchor="middle" font-size="12">T24</text>
+<circle cx="526.1538461538462" cy="143.84615384615384" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="526.1538461538462" y="131.84615384615384" text-anchor="middle" font-size="12">T25</text>
+<circle cx="633.8461538461538" cy="413.0769230769231" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="633.8461538461538" y="401.0769230769231" text-anchor="middle" font-size="12">T26</text>
+<circle cx="633.8461538461538" cy="336.1538461538462" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="633.8461538461538" y="324.1538461538462" text-anchor="middle" font-size="12">T27</text>
+<circle cx="633.8461538461538" cy="259.2307692307692" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="633.8461538461538" y="247.23076923076923" text-anchor="middle" font-size="12">T28</text>
+<circle cx="633.8461538461538" cy="182.30769230769232" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="633.8461538461538" y="170.30769230769232" text-anchor="middle" font-size="12">T29</text>
+<circle cx="633.8461538461538" cy="105.38461538461539" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="633.8461538461538" y="93.38461538461539" text-anchor="middle" font-size="12">T30</text>
+<circle cx="741.5384615384615" cy="451.53846153846155" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="741.5384615384615" y="439.53846153846155" text-anchor="middle" font-size="12">T31</text>
+<circle cx="741.5384615384615" cy="374.6153846153846" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="741.5384615384615" y="362.6153846153846" text-anchor="middle" font-size="12">T32</text>
+<circle cx="741.5384615384615" cy="297.6923076923077" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="741.5384615384615" y="285.6923076923077" text-anchor="middle" font-size="12">T33</text>
+<circle cx="741.5384615384615" cy="220.76923076923077" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="741.5384615384615" y="208.76923076923077" text-anchor="middle" font-size="12">T34</text>
+<circle cx="741.5384615384615" cy="143.84615384615384" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="741.5384615384615" y="131.84615384615384" text-anchor="middle" font-size="12">T35</text>
+<circle cx="849.2307692307692" cy="413.0769230769231" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="849.2307692307692" y="401.0769230769231" text-anchor="middle" font-size="12">T36</text>
+<circle cx="849.2307692307692" cy="336.1538461538462" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="849.2307692307692" y="324.1538461538462" text-anchor="middle" font-size="12">T37</text>
+<circle cx="849.2307692307692" cy="259.2307692307692" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="849.2307692307692" y="247.23076923076923" text-anchor="middle" font-size="12">T38</text>
+<circle cx="849.2307692307692" cy="182.30769230769232" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="849.2307692307692" y="170.30769230769232" text-anchor="middle" font-size="12">T39</text>
+<circle cx="849.2307692307692" cy="105.38461538461539" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="849.2307692307692" y="93.38461538461539" text-anchor="middle" font-size="12">T40</text>
+<circle cx="956.9230769230769" cy="451.53846153846155" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="956.9230769230769" y="439.53846153846155" text-anchor="middle" font-size="12">T41</text>
+<circle cx="956.9230769230769" cy="374.6153846153846" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="956.9230769230769" y="362.6153846153846" text-anchor="middle" font-size="12">T42</text>
+<circle cx="956.9230769230769" cy="297.6923076923077" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="956.9230769230769" y="285.6923076923077" text-anchor="middle" font-size="12">T43</text>
+<circle cx="956.9230769230769" cy="220.76923076923077" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="956.9230769230769" y="208.76923076923077" text-anchor="middle" font-size="12">T44</text>
+<circle cx="956.9230769230769" cy="143.84615384615384" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="956.9230769230769" y="131.84615384615384" text-anchor="middle" font-size="12">T45</text>
+<circle cx="1064.6153846153848" cy="413.0769230769231" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="1064.6153846153848" y="401.0769230769231" text-anchor="middle" font-size="12">T46</text>
+<circle cx="1064.6153846153848" cy="336.1538461538462" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="1064.6153846153848" y="324.1538461538462" text-anchor="middle" font-size="12">T47</text>
+<circle cx="1064.6153846153848" cy="259.2307692307692" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="1064.6153846153848" y="247.23076923076923" text-anchor="middle" font-size="12">T48</text>
+<circle cx="1064.6153846153848" cy="182.30769230769232" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="1064.6153846153848" y="170.30769230769232" text-anchor="middle" font-size="12">T49</text>
+<circle cx="1064.6153846153848" cy="105.38461538461539" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
+<text x="1064.6153846153848" y="93.38461538461539" text-anchor="middle" font-size="12">T50</text>
+<text x="40" y="575" font-size="16">Coordinate in layout.csv; cerchi = diametri dei rotori in pianta (schema)</text>
+</svg>

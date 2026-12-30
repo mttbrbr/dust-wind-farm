@@ -1,0 +1,2 @@
+turbine,row,column,samples,thrust_N,torque_Nm,power_W,Ct,Cp,probe_ux_m_s,probe_deficit,power_std_W,window_drift_fraction
+T01,0,0,1,267921.243548652,2324645.431907,2066351.4950284443,0.5481382534810024,0.528441812116455,7.96235273827204,0.004705907715994995,0.0,

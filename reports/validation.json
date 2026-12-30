@@ -1,0 +1,101 @@
+{
+  "staggered": {
+    "summary": {
+      "case": "staggered-smoke",
+      "mean_from_s": 0.3141592653589793,
+      "wake_mature_by_time_criterion": false,
+      "total_aerodynamic_power_W": 103317253.8351648,
+      "turbines": 50,
+      "minimum_Cp": 0.5284364922585713,
+      "maximum_Cp": 0.5284444168678729,
+      "note": "Il criterio temporale non dimostra convergenza; verificare serie, scie e sensibilit\u00e0 numerica."
+    },
+    "execution": {
+      "started_utc": "2026-10-08T15:31:43Z",
+      "threads": 4,
+      "stages": {
+        "dust_pre": {
+          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_pre",
+          "returncode": 0,
+          "seconds": 0.22285659099998156
+        },
+        "dust": {
+          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust",
+          "returncode": 0,
+          "seconds": 3.8759228049998455
+        },
+        "dust_post": {
+          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_post",
+          "returncode": 0,
+          "seconds": 2.903112692999912
+        }
+      }
+    }
+  },
+  "aligned": {
+    "summary": {
+      "case": "aligned-smoke",
+      "mean_from_s": 0.3141592653589793,
+      "wake_mature_by_time_criterion": false,
+      "total_aerodynamic_power_W": 103317169.49629307,
+      "turbines": 50,
+      "minimum_Cp": 0.5284375361734435,
+      "maximum_Cp": 0.5284443124155246,
+      "note": "Il criterio temporale non dimostra convergenza; verificare serie, scie e sensibilit\u00e0 numerica."
+    },
+    "execution": {
+      "started_utc": "2026-10-08T15:31:50Z",
+      "threads": 4,
+      "stages": {
+        "dust_pre": {
+          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_pre",
+          "returncode": 0,
+          "seconds": 0.20708397799990053
+        },
+        "dust": {
+          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust",
+          "returncode": 0,
+          "seconds": 3.898256577000211
+        },
+        "dust_post": {
+          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_post",
+          "returncode": 0,
+          "seconds": 2.898846163000144
+        }
+      }
+    }
+  },
+  "isolated": {
+    "summary": {
+      "case": "isolated-smoke",
+      "mean_from_s": 0.3141592653589793,
+      "wake_mature_by_time_criterion": false,
+      "total_aerodynamic_power_W": 2066351.4950284443,
+      "turbines": 1,
+      "minimum_Cp": 0.528441812116455,
+      "maximum_Cp": 0.528441812116455,
+      "note": "Il criterio temporale non dimostra convergenza; verificare serie, scie e sensibilit\u00e0 numerica."
+    },
+    "execution": {
+      "started_utc": "2026-10-08T15:31:57Z",
+      "threads": 4,
+      "stages": {
+        "dust_pre": {
+          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_pre",
+          "returncode": 0,
+          "seconds": 0.007173505000082514
+        },
+        "dust": {
+          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust",
+          "returncode": 0,
+          "seconds": 0.10692516299968702
+        },
+        "dust_post": {
+          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_post",
+          "returncode": 0,
+          "seconds": 0.020927958999891416
+        }
+      }
+    }
+  }
+}
