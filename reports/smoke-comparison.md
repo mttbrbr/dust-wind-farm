@@ -1,14 +1,14 @@
-# Confronto DUST
+# DUST comparison
 
-**VERIFICA TRANSITORIA: non misura le perdite di scia della wind farm.**
+**TRANSIENT CHECK: does not measure the wake losses of the wind farm.**
 
-| Caso | Turbine | Potenza aerodinamica (MW) | P / (N P isolata) | Perdita relativa |
+| Case | Turbines | Aerodynamic power (MW) | P / (N P isolated) | Relative loss |
 |---|---:|---:|---:|---:|
 | staggered-smoke | 50 | 103.317254 | 0.999997 | 0.0003% |
 | aligned-smoke | 50 | 103.317169 | 0.999996 | 0.0004% |
 | isolated-smoke | 1 | 2.066351 | 1.000000 | 0.0000% |
 
-| Fila (1–10) | Sfalsato: P media/turbina (MW) | Allineato: P media/turbina (MW) |
+| Row (1–10) | Staggered: mean P/turbine (MW) | Aligned: mean P/turbine (MW) |
 |---|---:|---:|
 | 1 | 2.066358 | 2.066357 |
 | 2 | 2.066345 | 2.066343 |
@@ -21,5 +21,5 @@
 | 9 | 2.066345 | 2.066343 |
 | 10 | 2.066358 | 2.066357 |
 
-Potenza meccanica aerodinamica Qω; nessun rendimento elettrico applicato.
-Le sonde a x_hub−0.25D sono puntuali e non misurano la velocità media sul disco.
+Aerodynamic mechanical power Qω; no electrical efficiency applied.
+The probes at x_hub−0.25D are point values and do not measure the disk-averaged velocity.

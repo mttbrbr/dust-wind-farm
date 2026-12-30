@@ -27,7 +27,7 @@ def worker(a):
     try:
         fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
     except FileExistsError:
-        raise SystemExit('Campagna già avviata; controllare status e lock prima di ripetere.')
+        raise SystemExit('Campaign already started; check status and lock before trying again.')
     os.write(fd,str(os.getpid()).encode());os.close(fd)
     state={'state':'running','threads':a.threads,'profile':'workstation','case_order':list(CASES),'completed_cases':[]}
     save(state)
@@ -42,7 +42,7 @@ def worker(a):
             if (dest/'execution.json').exists() and json.loads((dest/'execution.json').read_text()).get('state')=='complete':
                 state['completed_cases'].append(case);save(state);continue
             if any((dest/'Output').iterdir()):
-                raise RuntimeError(f'{case}: risultati parziali presenti; conservati per restart, nessuna sovrascrittura')
+                raise RuntimeError(f'{case}: partial results present; kept for restart, nothing overwritten')
             state.update(active_case=case,case_status={});save(state)
             with (dest/'logs/campaign-runner.log').open('w') as log:
                 process=subprocess.Popen([sys.executable,str(ROOT/'scripts/study.py'),'run',case,'--threads',str(a.threads),
@@ -58,11 +58,11 @@ def worker(a):
                         os.killpg(process.pid,signal.SIGTERM)
                         try:process.wait(timeout=20)
                         except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);process.wait()
-                        state['state']='stopped';state['note']='Risultati e checkpoint conservati';save(state)
+                        state['state']='stopped';state['note']='Results and checkpoints kept';save(state)
                         return
                     time.sleep(2)
                 if process.returncode:
-                    raise RuntimeError(f'{case}: codice {process.returncode}, vedere logs/campaign-runner.log')
+                    raise RuntimeError(f'{case}: code {process.returncode}, see logs/campaign-runner.log')
                 state['completed_cases'].append(case);save(state)
         subprocess.run([sys.executable,str(ROOT/'scripts/study.py'),'compare',CASES[0],CASES[2],CASES[1],
                         '--output','workstation-comparison.md'],cwd=ROOT,check=True)
@@ -81,7 +81,7 @@ def worker(a):
 
 def status():
     path=DIRECTORY/'status.json'
-    if not path.exists():raise SystemExit('Campagna non ancora avviata')
+    if not path.exists():raise SystemExit('Campaign not started yet')
     print(path.read_text())
 
 def main():
@@ -93,7 +93,7 @@ def main():
     if a.command=='worker':worker(a)
     elif a.command=='status':status()
     else:
-        if not (DIRECTORY/'worker.lock').exists():raise SystemExit('Nessuna campagna attiva')
-        (DIRECTORY/'stop-requested').touch();print('Richiesto arresto; i checkpoint saranno conservati')
+        if not (DIRECTORY/'worker.lock').exists():raise SystemExit('No active campaign')
+        (DIRECTORY/'stop-requested').touch();print('Stop requested; checkpoints will be kept')
 
 if __name__=='__main__':main()

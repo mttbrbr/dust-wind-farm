@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
 <rect width="1200" height="600" fill="#f4f7fa"/>
-<text x="40" y="35" font-size="22">Wind farm — vento lungo +x →</text>
+<text x="40" y="35" font-size="22">Wind farm — wind along +x →</text>
 <circle cx="95.38461538461539" cy="451.53846153846155" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
 <text x="95.38461538461539" y="439.53846153846155" text-anchor="middle" font-size="12">T01</text>
 <circle cx="95.38461538461539" cy="374.6153846153846" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
@@ -101,5 +101,5 @@
 <text x="1064.6153846153848" y="170.30769230769232" text-anchor="middle" font-size="12">T49</text>
 <circle cx="1064.6153846153848" cy="105.38461538461539" r="7.6923076923076925" fill="#287e94" opacity="0.7"/>
 <text x="1064.6153846153848" y="93.38461538461539" text-anchor="middle" font-size="12">T50</text>
-<text x="40" y="575" font-size="16">Coordinate in layout.csv; cerchi = diametri dei rotori in pianta (schema)</text>
+<text x="40" y="575" font-size="16">Coordinates in layout.csv; circles = rotor diameters in plan view (schematic)</text>
 </svg>

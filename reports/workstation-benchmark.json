@@ -5,17 +5,17 @@
       "threads": 12,
       "stages": {
         "dust_pre": {
-          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_pre",
+          "binary": "~/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_pre",
           "returncode": 0,
           "seconds": 0.2107897639998555
         },
         "dust": {
-          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust",
+          "binary": "~/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust",
           "returncode": 0,
           "seconds": 76.81184748499982
         },
         "dust_post": {
-          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_post",
+          "binary": "~/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_post",
           "returncode": 0,
           "seconds": 1.8875894450002306
         }
@@ -30,7 +30,7 @@
       "turbines": 50,
       "minimum_Cp": 0.5505489965326045,
       "maximum_Cp": 0.5505998279842443,
-      "note": "Il criterio temporale non dimostra convergenza; verificare serie, scie e sensibilit\u00e0 numerica."
+      "note": "The time criterion does not prove convergence; check time series, wakes and numerical sensitivity."
     }
   },
   "24": {
@@ -39,19 +39,19 @@
       "threads": 24,
       "stages": {
         "dust_pre": {
-          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_pre",
+          "binary": "~/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_pre",
           "returncode": 0,
           "seconds": 2.0019286560000182,
           "peak_rss_gib": 0.00045013427734375
         },
         "dust": {
-          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust",
+          "binary": "~/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust",
           "returncode": 0,
           "seconds": 62.02484493300017,
           "peak_rss_gib": 3.9699935913085938
         },
         "dust_post": {
-          "binary": "/home/mttbrbr/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_post",
+          "binary": "~/spack/opt/spack/linux-zen4/dust-polimi-0.8.2-b-5gura6ipxrxguatgaevvailnxmiybvok/bin/dust_post",
           "returncode": 0,
           "seconds": 4.002970156999254,
           "peak_rss_gib": 0.053493499755859375
@@ -68,10 +68,10 @@
       "turbines": 50,
       "minimum_Cp": 0.5505489965326045,
       "maximum_Cp": 0.5505998279842443,
-      "note": "Il criterio temporale non dimostra convergenza; verificare serie, scie e sensibilit\u00e0 numerica."
+      "note": "The time criterion does not prove convergence; check time series, wakes and numerical sensitivity."
     }
   },
   "solver_speedup": 1.2384045065807534,
   "power_relative_difference_between_thread_counts": 0.0,
-  "note": "Test transitorio di 36 passi. Nessuna estrapolazione lineare al tempo totale."
+  "note": "36-step transient test. No linear extrapolation to the total time."
 }

@@ -35,7 +35,7 @@ def generate(a):
     points = layout(c, a.layout)
     dest = ROOT/'runs'/(getattr(a,'name',None) or f'{a.layout}-{a.profile}')
     if (dest/'Output').exists() and any((dest/'Output').iterdir()):
-        raise SystemExit('Il caso contiene risultati: usa un nuovo profilo o archivia prima la cartella.')
+        raise SystemExit('The case contains results: use a new profile or archive the folder first.')
     for folder in ('Output', 'Postpro', 'logs'):
         (dest/folder).mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT/'assets/naca0012.c81', dest/'naca0012.c81')
@@ -119,20 +119,20 @@ ll_damp = 5
         w=csv.writer(f); w.writerow(['turbine','row','column','x_m','y_m','z_m']); w.writerows(points)
     svg_layout(points, dest/'layout.svg', c['diameter_m'])
     post_input(dest, meta, 1+steps//p['output_stride'])
-    print(f'{dest}\n{len(points)} turbine, {steps} passi, dt={dt:.5f}s, durata={steps*dt:.2f}s')
-    print(f'Capacità particelle: {particle_capacity:,}; limite conservativo senza uscita dal dominio: {particle_upper_bound:,}')
+    print(f'{dest}\n{len(points)} turbines, {steps} steps, dt={dt:.5f}s, duration={steps*dt:.2f}s')
+    print(f'Particle capacity: {particle_capacity:,}; conservative bound with no particles leaving the domain: {particle_upper_bound:,}')
 
 def svg_layout(points, path, diameter):
     xs=[p[3] for p in points]; ys=[p[4] for p in points]
     scale=min(1000/(max(xs)-min(xs)+diameter*2),450/(max(ys)-min(ys)+diameter*2))
     parts=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">',
            '<rect width="1200" height="600" fill="#f4f7fa"/>',
-           '<text x="40" y="35" font-size="22">Wind farm — vento lungo +x →</text>']
+           '<text x="40" y="35" font-size="22">Wind farm — wind along +x →</text>']
     for name,r,k,x,y,z in points:
         sx=80+(x-min(xs)+diameter)*scale; sy=90+(max(ys)-y+diameter)*scale
         parts += [f'<circle cx="{sx}" cy="{sy}" r="{diameter*scale/2}" fill="#287e94" opacity="0.7"/>',
                   f'<text x="{sx}" y="{sy-12}" text-anchor="middle" font-size="12">{name}</text>']
-    parts += ['<text x="40" y="575" font-size="16">Coordinate in layout.csv; cerchi = diametri dei rotori in pianta (schema)</text>','</svg>']
+    parts += ['<text x="40" y="575" font-size="16">Coordinates in layout.csv; circles = rotor diameters in plan view (schematic)</text>','</svg>']
     path.write_text('\n'.join(parts))
 
 def post_input(dest, meta, count):
@@ -177,7 +177,7 @@ def run(a):
     dest=ROOT/'runs'/a.case
     meta=json.loads((dest/'case.json').read_text())
     if any((dest/'Output').iterdir()):
-        raise SystemExit('Output non vuoto: evita di sovrascrivere risultati.')
+        raise SystemExit('Output is not empty: refusing to overwrite results.')
     env=os.environ.copy(); env['OMP_NUM_THREADS']=str(a.threads); env['OPENBLAS_NUM_THREADS']='1'
     execution={'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'threads':a.threads,'stages':{},'state':'running'}
     memory_gib=getattr(a,'memory_gib',54)
@@ -193,10 +193,10 @@ def run(a):
     for exe in ('dust_pre','dust','dust_post'):
         binary=shutil.which(exe)
         if not binary:
-            raise SystemExit('Carica Spack: source scripts/env.sh')
+            raise SystemExit('Load Spack: source scripts/env.sh')
         if exe == 'dust_post':
             files=list((dest/'Output').glob('farm_res_*.h5'))
-            if not files: raise SystemExit('Nessun risultato DUST trovato')
+            if not files: raise SystemExit('No DUST results found')
             post_input(dest,meta,len(files))
         start=time.monotonic()
         with (dest/'logs'/f'{exe}.log').open('w') as f:
@@ -224,26 +224,26 @@ def run(a):
                     # A short-run linear extrapolation is deliberately not reported as ETA.
                 status_write(status)
                 if free_disk<min_free_disk_gib*1024**3:
-                    guard_error='Spazio disco libero sotto la soglia; risultati già scritti conservati'
+                    guard_error='Free disk space below the threshold; results already written are kept'
                     process.send_signal(signal.SIGTERM)
                     try:process.wait(timeout=20)
                     except subprocess.TimeoutExpired:process.kill()
                     break
                 time.sleep(2)
             returncode=process.wait()
-        print(f'{exe}: codice {returncode}, {time.monotonic()-start:.2f}s',flush=True)
-        execution['stages'][exe]={'binary':binary,'returncode':returncode,'seconds':time.monotonic()-start,'peak_rss_gib':peak_rss/1024**3}
+        print(f'{exe}: code {returncode}, {time.monotonic()-start:.2f}s',flush=True)
+        execution['stages'][exe]={'binary':binary.replace(str(Path.home()),'~'),'returncode':returncode,'seconds':time.monotonic()-start,'peak_rss_gib':peak_rss/1024**3}
         (dest/'execution.json').write_text(json.dumps(execution,indent=2)+'\n')
         if returncode or guard_error:
             execution['state']='failed';execution['error']=guard_error or f'{exe} return code {returncode}'
             (dest/'execution.json').write_text(json.dumps(execution,indent=2)+'\n')
             status_write(execution)
-            raise SystemExit(f'Errore: consulta {dest}/logs/{exe}.log')
+            raise SystemExit(f'Error: see {dest}/logs/{exe}.log')
         marker={'dust_pre':'DUST PREPROCESSOR end','dust':'Computations Finished','dust_post':'DUST POSTPROCESSOR end'}[exe]
         if marker not in (dest/'logs'/f'{exe}.log').read_text():
-            raise SystemExit(f'{exe}: manca il messaggio di completamento, controllare il log')
+            raise SystemExit(f'{exe}: completion message missing, check the log')
         if exe=='dust' and len(list((dest/'Output').glob('farm_res_*.h5')))<1+meta['steps']//meta['output_stride']:
-            raise SystemExit('Simulazione incompleta: numero di risultati inferiore al previsto')
+            raise SystemExit('Incomplete simulation: fewer results than expected')
     analyse(dest,a.average_from)
     execution['state']='complete'
     (dest/'execution.json').write_text(json.dumps(execution,indent=2)+'\n')
@@ -258,16 +258,16 @@ def analyse(dest, average_from):
     probe_header=next(i for i,line in enumerate(probe_lines) if line.startswith('#    t'))
     probes=[[float(v.replace('D','E')) for v in line.split()] for line in probe_lines[probe_header+1:] if line.strip()]
     probes=[p for p in probes if p[0]>=start]
-    if not probes: raise SystemExit('Finestra di media senza campioni delle sonde')
+    if not probes: raise SystemExit('No probe samples in the averaging window')
     for name,row,col,x,y,z in meta['turbines']:
         paths=list((dest/'Postpro').glob(f'*loads_{name}*.dat'))
-        if len(paths)!=1: raise SystemExit(f'Atteso un file carichi per {name}: {paths}')
+        if len(paths)!=1: raise SystemExit(f'Expected one load file for {name}: {paths}')
         data=[]
         for line in paths[0].read_text().splitlines():
             if not line.strip() or line.lstrip().startswith('#'): continue
             nums=[float(v.replace('D','E')) for v in line.split()]
             if nums[0]>=start: data.append(nums)
-        if not data: raise SystemExit('Finestra di media senza campioni')
+        if not data: raise SystemExit('No samples in the averaging window')
         thrust=statistics.mean(v[3] for v in data)
         torque=statistics.mean(v[6] for v in data)
         power=torque*meta['omega_rad_s']
@@ -287,7 +287,7 @@ def analyse(dest, average_from):
     summary={'case':dest.name,'mean_from_s':start,'wake_mature_by_time_criterion':mature,
              'total_aerodynamic_power_W':sum(r[6] for r in rows), 'turbines':len(rows),
              'minimum_Cp':min(r[8] for r in rows),'maximum_Cp':max(r[8] for r in rows),
-             'note':'Il criterio temporale non dimostra convergenza; verificare serie, scie e sensibilità numerica.'}
+             'note':'The time criterion does not prove convergence; check time series, wakes and numerical sensitivity.'}
     (dest/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary,indent=2))
 
@@ -296,27 +296,27 @@ def compare(a):
     metas=[json.loads((d/'case.json').read_text()) for d in destinations]
     sums=[json.loads((d/'summary.json').read_text()) for d in destinations]
     if [m['layout'] for m in metas]!=['staggered','aligned','isolated']:
-        raise SystemExit('Ordine richiesto: sfalsato, allineato, isolato')
+        raise SystemExit('Required order: staggered, aligned, isolated')
     if any(m['config']!=metas[0]['config'] or m['profile']!=metas[0]['profile'] for m in metas):
-        raise SystemExit('Il confronto richiede stesso profilo e stessi parametri fisici')
+        raise SystemExit('The comparison needs the same profile and the same physical parameters')
     transient=not all(s['wake_mature_by_time_criterion'] for s in sums)
     if transient and not a.allow_transient:
-        raise SystemExit('Scie non mature: usare --allow-transient solo per il rapporto di verifica')
+        raise SystemExit('Wakes are not mature: use --allow-transient only for the verification report')
     baseline=sums[2]['total_aerodynamic_power_W']
-    if baseline<=0: raise SystemExit('Potenza isolata non positiva: controllare segni e geometria')
-    text='# Confronto DUST\n\n'+('**VERIFICA TRANSITORIA: non misura le perdite di scia della wind farm.**\n\n' if transient else '**Criterio temporale soddisfatto; convergenza e validazione ancora da verificare.**\n\n')
-    text+='| Caso | Turbine | Potenza aerodinamica (MW) | P / (N P isolata) | Perdita relativa |\n|---|---:|---:|---:|---:|\n'
+    if baseline<=0: raise SystemExit('Isolated power is not positive: check signs and geometry')
+    text='# DUST comparison\n\n'+('**TRANSIENT CHECK: does not measure the wake losses of the wind farm.**\n\n' if transient else '**Time criterion satisfied; convergence and validation still to be checked.**\n\n')
+    text+='| Case | Turbines | Aerodynamic power (MW) | P / (N P isolated) | Relative loss |\n|---|---:|---:|---:|---:|\n'
     for d,s in zip(destinations,sums):
         ratio=s['total_aerodynamic_power_W']/(s['turbines']*baseline)
         text+=f'| {d.name} | {s["turbines"]} | {s["total_aerodynamic_power_W"]/1e6:.6f} | {ratio:.6f} | {100*(1-ratio):.4f}% |\n'
-    text+='\n| Fila (1–10) | Sfalsato: P media/turbina (MW) | Allineato: P media/turbina (MW) |\n|---|---:|---:|\n'
+    text+='\n| Row (1–10) | Staggered: mean P/turbine (MW) | Aligned: mean P/turbine (MW) |\n|---|---:|---:|\n'
     metrics=[]
     for d in destinations[:2]:
         with (d/'metrics.csv').open() as f: metrics.append(list(csv.DictReader(f)))
     for row in range(metas[0]['config']['rows']):
         values=[statistics.mean(float(v['power_W']) for v in rows if int(v['row'])==row)/1e6 for rows in metrics]
         text+=f'| {row+1} | {values[0]:.6f} | {values[1]:.6f} |\n'
-    text+='\nPotenza meccanica aerodinamica Qω; nessun rendimento elettrico applicato.\nLe sonde a x_hub−0.25D sono puntuali e non misurano la velocità media sul disco.\n'
+    text+='\nAerodynamic mechanical power Qω; no electrical efficiency applied.\nThe probes at x_hub−0.25D are point values and do not measure the disk-averaged velocity.\n'
     (ROOT/'reports'/a.output).write_text(text)
     print(ROOT/'reports'/a.output)
 
